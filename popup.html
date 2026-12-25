@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>OneFeedAPI Export</title>
+<style>
+*{box-sizing:border-box}body{width:396px;background:#f6f9fa;color:#122938;margin:0;padding:20px;font:14px/1.45 system-ui}
+header{color:#007567;font-weight:750}h1{font-size:23px;margin:3px 0 14px}section,details{background:white;border:1px solid #dbe4e8;border-radius:12px;padding:13px;margin:10px 0}
+summary,button{cursor:pointer;font-weight:600}input,select,button{background:white;color:inherit;font:inherit;border:1px solid #c2d2d8;border-radius:7px;padding:8px;min-width:0}
+input,select{width:100%;margin:3px 0 8px}button{font-weight:600;flex:1}button:first-child,#run{background:#006d62;color:white}button:disabled{opacity:.45;cursor:default}
+div{display:flex;gap:8px}small,p{color:#476073}pre{max-height:145px;overflow:auto;font:12px/1.6 monospace}pre:empty{display:none}
+</style>
+<header>◉ OneFeedAPI</header><h1>Social data export</h1>
+<section><div><button id="demo">Try sample</button><button id="open">Open JSON</button></div>
+<input hidden type="file" id="file" accept=".json"><small>Local only · no API credits needed</small></section>
+<details><summary>Fetch one page with an API key</summary>
+<label>Source<select id="source"></select></label>
+<label><span id="field"></span><input id="term"></label>
+<label>API key<input id="key" type="password" autocomplete="off"></label>
+<label>Max cost in USD<input id="limit" value="0.02" inputmode="decimal"></label>
+<button id="run">Review cost</button>
+<p>Keep this window open. Closing it discards results and may not cancel a paid request.</p></details>
+<p role="status" id="status">Choose a sample, a saved file or a live source.</p>
+<pre id="preview"></pre>
+<div><button disabled id="csv">Save CSV</button><button disabled id="json">Save JSON</button></div>
+<script type="module" src="popup.mjs"></script></html>
