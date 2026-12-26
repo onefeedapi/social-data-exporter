@@ -7,10 +7,11 @@ summary,button{cursor:pointer;font-weight:600}input,select,button{background:whi
 input,select{width:100%;margin:3px 0 8px}button{font-weight:600;flex:1}button:first-child,#run{background:#006d62;color:white}button:disabled{opacity:.45;cursor:default}
 div{display:flex;gap:8px}small,p{color:#476073}pre{max-height:145px;overflow:auto;font:12px/1.6 monospace}pre:empty{display:none}
 </style>
-<header>◉ OneFeedAPI</header><h1>Social data export</h1>
+<header><img width="20" height="20" style="vertical-align:middle" src="icon32.png" alt=""> OneFeedAPI</header><h1>Social data export</h1>
 <section><div><button id="demo">Try sample</button><button id="open">Open JSON</button></div>
 <input hidden type="file" id="file" accept=".json"><small>Local only · no API credits needed</small></section>
 <details><summary>Fetch one page with an API key</summary>
+<p>Only after confirmation, the extension sends the keyword or ID, key and spending cap to OneFeedAPI. <a href="https://onefeedapi.com/privacy/" target="_blank" rel="noreferrer">Privacy</a></p>
 <label>Source<select id="source"></select></label>
 <label><span id="field"></span><input id="term"></label>
 <label>API key<input id="key" type="password" autocomplete="off"></label>
