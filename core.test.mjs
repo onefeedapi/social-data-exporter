@@ -37,3 +37,13 @@ test('no automatic retries on a rejected request',async()=>{
  await assert.rejects(query(0,'q','demo','0.01',()=>true,()=>{calls++;return new Response('',{status:402})}),/402/);
  assert.equal(calls,1);
 });
+
+import {shortlist} from './core.mjs';
+test('local ranking excludes unknown denominators and keeps source intact',()=>{
+  const items=[500,0,100,undefined,10001].map(followers=>({author:{followers},metrics:{likes:100}}));
+  const result=shortlist(items,10000,100,0.2);
+  assert.equal(result.missing,2);
+  assert.deepEqual(result.matches.map(x=>x.likes_per_follower),[1,0.2]);
+  assert.equal(items[0].likes_per_follower,undefined);
+  assert.throws(()=>shortlist(items,NaN,1,1));
+});

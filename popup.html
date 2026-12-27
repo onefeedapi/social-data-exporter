@@ -10,7 +10,13 @@ div{display:flex;gap:8px}small,p{color:#476073}pre{max-height:145px;overflow:aut
 <header><img width="20" height="20" style="vertical-align:middle" src="icon32.png" alt=""> OneFeedAPI</header><h1>Social data export</h1>
 <section><div><button id="demo">Try sample</button><button id="open">Open JSON</button></div>
 <input hidden type="file" id="file" accept=".json"><small>Local only · no API credits needed</small></section>
-<details><summary>Fetch one page with an API key</summary>
+<section>
+<label><input type="checkbox" style="width:auto" id="filter"> Find small creators with high likes</label>
+<div><label>Max followers<input type="number" min="1" id="fans" value="10000"></label>
+<label>Min likes<input type="number" min="1" id="likes" value="100"></label>
+<label>Likes / follower<input type="number" step="0.01" min="0.01" id="ratio" value="0.2"></label></div>
+<small>Local ranking only. Missing counts? Import JSON with author.followers and metrics.likes. RedNote search lacks follower counts.</small></section>
+<details><summary>Fetch one page with an API key</summary><p><a href="https://onefeedapi.com/console/?utm_source=extension&amp;utm_campaign=browser-exporter" target="_blank" rel="noreferrer">Get an API key</a> · The request identifies this extension.</p>
 <p>Only after confirmation, the extension sends the keyword or ID, key and spending cap to OneFeedAPI. <a href="https://onefeedapi.com/privacy/" target="_blank" rel="noreferrer">Privacy</a></p>
 <label>Source<select id="source"></select></label>
 <label><span id="field"></span><input id="term"></label>

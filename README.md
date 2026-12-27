@@ -25,3 +25,9 @@ Only the live action uses the host permission for https://onefeedapi.com/. The r
 ## Test
 
 Run `node --test core.test.mjs` with Node.js 22. All requests in the tests use local fixtures.
+
+## Finding posts from smaller creators
+
+Try the sample and enable the filter. A post with 180 likes and 550 followers passes the default 100-like minimum and 0.2 likes per follower threshold. Adjust the 10,000 follower ceiling for your niche. This ratio can exceed one, since viewers need not follow the author. It does not measure reach. Exports contain only matches while enabled. RedNote search omits follower counts and Douyin can omit them. Import saved JSON with numeric author.followers and metrics.likes to include such posts. No profile lookups are made. Chromium requests carry a fixed browser-exporter label.
+
+低粉高赞筛选只使用本地数据。缺少点赞数、粉丝数或粉丝为零的记录单独计数，关闭筛选可恢复原始列表。不会自动付费查询作者资料。

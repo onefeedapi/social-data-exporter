@@ -1,4 +1,4 @@
-import {sources,selectRows,csv,query} from './core.mjs';
+import {sources,selectRows,csv,query,shortlist} from './core.mjs';
 const el=id=>document.getElementById(id);
 let rows=[];
 sources.forEach(([name],i)=>el('source').add(new Option(name,i)));
@@ -8,7 +8,7 @@ el('source').onchange=()=>{
 };
 el('source').onchange();
 async function load(read,label){
-  rows=[];
+  original=[]; rows=[];
   el('preview').textContent='';
   const controls=document.querySelectorAll('button,input,select');
   controls.forEach(c=>c.disabled=true);
@@ -16,9 +16,8 @@ async function load(read,label){
   try{
     const result=await read();
     if(!result){el('status').textContent='Cancelled.';return;}
-    rows=result;
-    el('status').textContent=label+' · '+rows.length+' rows after ID deduplication. Preview shows the first row.';
-    el('preview').textContent=rows.length?JSON.stringify(rows[0],null,2).slice(0,2500):'';
+    original=result; current=label;
+    render();
   } catch(e){
     el('status').textContent=e instanceof SyntaxError?'Invalid JSON.':e.message;
   } finally {
@@ -26,7 +25,21 @@ async function load(read,label){
     el('csv').disabled=el('json').disabled=!rows.length;
   }
 }
-el('demo').onclick=()=>load(()=>selectRows([{id:'01',title:'帐篷清单',metrics:{likes:80,favorites:32}},{id:'02',title:'营地随拍'}]),'Sample');
+let original=[],current='';
+function render(){
+  rows=[];
+  el('preview').textContent='';
+  try{
+    const ranked=el('filter').checked;
+    const {matches,missing}=ranked?shortlist(original,...['fans','likes','ratio'].map(id=>el(id).valueAsNumber)):{matches:original,missing:0};
+    rows=matches;
+    el('status').textContent=current+' · '+rows.length+' of '+original.length+' unique rows'+(ranked?' · '+missing+' without usable counts':'')+'. Preview of first row:';
+    if(rows.length) el('preview').textContent=JSON.stringify(rows[0],null,2).slice(0,2500);
+  }catch(e){el('status').textContent=e.message;}
+  el('csv').disabled=el('json').disabled=!rows.length;
+}
+for(const field of ['filter','fans','likes','ratio']) el(field).oninput=render;
+el('demo').onclick=()=>load(()=>selectRows([{id:'01',title:'帐篷清单',author:{followers:550},metrics:{likes:180,favorites:32}},{id:'02',title:'营地随拍'}]),'Sample');
 el('open').onclick=()=>el('file').click();
 el('file').onchange=()=>{
   const file=el('file').files[0];
