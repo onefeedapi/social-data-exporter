@@ -16,11 +16,11 @@ Import one source at a time. Rows without IDs are preserved. Quote long IDs in J
 
 ## Optional live request in Chrome and Edge
 
-Get a key from the [console](https://onefeedapi.com/en/console/). Choose **Fetch one page**, pick the source, enter a keyword or ID and set the maximum USD charge per request. Approve the price cap only if you want to spend credits. Empty successful pages may be billable. No retries or automatic pagination. Check usage before retrying a timeout.
+Get a key from the [console](https://onefeedapi.com/en/console/?utm_source=github&utm_medium=referral&utm_campaign=browser-exporter). Choose **Fetch one page**, pick the source, enter a keyword or ID and set the maximum USD charge per request. Approve the price cap only if you want to spend credits. Empty successful pages may be billable. No retries or automatic pagination. Check usage before retrying a timeout.
 
 Only the live action uses the host permission for https://onefeedapi.com/. The request includes the input, bearer key, price cap and a fresh idempotency key. No account cookies or permanent key storage. Keep the popup open until you save the file. Closing it clears the preview and does not guarantee cancellation.
 
-[RedNote search](https://onefeedapi.com/apis/xiaohongshu/notes/search/) · [Douyin search](https://onefeedapi.com/apis/douyin/videos/search/) · [WeChat articles](https://onefeedapi.com/apis/wechat_mp/accounts/articles/list/)
+[RedNote search](https://onefeedapi.com/apis/xiaohongshu/notes/search/?utm_source=github&utm_medium=referral&utm_campaign=browser-exporter) · [Douyin search](https://onefeedapi.com/apis/douyin/videos/search/?utm_source=github&utm_medium=referral&utm_campaign=browser-exporter) · [WeChat articles](https://onefeedapi.com/apis/wechat_mp/accounts/articles/list/?utm_source=github&utm_medium=referral&utm_campaign=browser-exporter)
 
 ## Test
 
